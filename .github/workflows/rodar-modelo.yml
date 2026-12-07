@@ -63,6 +63,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: resultados-modelo
-          path: results/
+          path: meu-modelo-bayesiano/results/
           if-no-files-found: warn
           retention-days: 30
