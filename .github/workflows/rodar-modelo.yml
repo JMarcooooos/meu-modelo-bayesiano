@@ -33,7 +33,8 @@ jobs:
             "brms",
             "posterior",
             "bayesplot",
-            "tidyverse"
+            "tidyverse",
+            "vroom"
           ))
 
           install.packages(
