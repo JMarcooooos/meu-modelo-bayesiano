@@ -50,7 +50,7 @@ jobs:
           options(timeout = 600)
 
           cmdstanr::install_cmdstan(
-            version = "2.40.0",
+            version = "2.39.0",
             cores = 2,
             quiet = FALSE
           )
