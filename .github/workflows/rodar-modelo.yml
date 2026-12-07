@@ -47,9 +47,12 @@ jobs:
       - name: Instalar CmdStan
         shell: Rscript {0}
         run: |
+          options(timeout = 600)
+
           cmdstanr::install_cmdstan(
+            version = "2.40.0",
             cores = 2,
-            quiet = TRUE
+            quiet = FALSE
           )
 
       - name: Criar pasta de resultados
