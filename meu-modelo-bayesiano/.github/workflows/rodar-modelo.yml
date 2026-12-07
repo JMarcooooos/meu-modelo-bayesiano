@@ -1,0 +1,68 @@
+
+name: Executar modelo Bayesiano
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  rodar-modelo:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 360
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4.2"
+
+      - name: Instalar dependencias do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential
+
+      - name: Instalar pacotes R
+        shell: Rscript {0}
+        run: |
+          install.packages(c(
+            "brms",
+            "posterior",
+            "bayesplot",
+            "tidyverse"
+          ))
+
+          install.packages(
+            "cmdstanr",
+            repos = c(
+              "https://stan-dev.r-universe.dev",
+              getOption("repos")
+            )
+          )
+
+      - name: Instalar CmdStan
+        shell: Rscript {0}
+        run: |
+          cmdstanr::install_cmdstan(
+            cores = 2,
+            quiet = TRUE
+          )
+
+      - name: Criar pasta de resultados
+        run: mkdir -p results
+
+      - name: Executar modelo
+        run: Rscript R/modelo.R
+
+      - name: Salvar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-modelo
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
