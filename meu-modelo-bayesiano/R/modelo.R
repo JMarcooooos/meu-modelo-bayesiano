@@ -2,11 +2,12 @@ library(brms)
 library(cmdstanr)
 library(tidyverse)
 library(tidyr)
+library(vroom)
 
 
 cmdstanr::cmdstan_version()
 
-dados <- read.csv("meu-modelo-bayesiano/data/dados.csv")
+dados <- vroom("meu-modelo-bayesiano/data/dados.csv",delim=';',locale=locale(encoding='Latin1')
 
 modelo <- brm(
   S ~ D * (etapa + disc + INSE) + Rural + E2025 + (1 | cre/escola),
