@@ -56,7 +56,7 @@ jobs:
         run: mkdir -p results
 
       - name: Executar modelo
-        run: Rscript R/modelo.R
+        run: Rscript meu-modelo-bayesiano/R/modelo.R
 
       - name: Salvar resultados
         if: always()
