@@ -2,13 +2,10 @@ library(brms)
 library(cmdstanr)
 library(tidyverse)
 library(tidyr)
-library(vroom)
 library(readxl)
 
-cmdstanr::cmdstan_version()
-
 # dados <- vroom("meu-modelo-bayesiano/data/dados.csv",delim=';',locale=locale(encoding='Latin1'))
-dados < - read_excel("meu-modelo-bayesiano/data/dados_xlsx.xlsx")
+dados <- read_excel("meu-modelo-bayesiano/data/dados_xlsx.xlsx")
 
 dados <- dados %>%
   mutate(
