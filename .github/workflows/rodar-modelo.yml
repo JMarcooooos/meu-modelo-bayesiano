@@ -34,7 +34,7 @@ jobs:
             "posterior",
             "bayesplot",
             "tidyverse",
-            "vroom"
+            "readxl"
           ))
 
           install.packages(
